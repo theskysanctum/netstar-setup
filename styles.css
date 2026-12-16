@@ -1,6 +1,6 @@
-/* NetShell's own font, kept beside the app so its window matches the launcher's chrome. */
+/* NetStar Shell's own font, kept beside the app so its window matches the launcher's chrome. */
 @font-face {
-  font-family: 'NetShell Exo 2';
+  font-family: 'NetStar Exo 2';
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
@@ -8,7 +8,7 @@
 }
 
 :root {
-  /* NetShell's chrome, the same tokens the launcher draws with: near-black surfaces, one accent,
+  /* NetStar Shell's chrome, the same tokens the launcher draws with: near-black surfaces, one accent,
      and a grey step between them. Selection is the accent; nothing else is coloured. The accent is
      expanded into the family's six shades so a primary button can be a gradient of the choice. */
   --bg: #06070a;
@@ -40,7 +40,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: 'NetShell Exo 2', 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+  font-family: 'NetStar Exo 2', 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
   font-size: 14px;
 }
 
@@ -290,7 +290,7 @@ button:disabled {
   color: var(--bad);
 }
 /* -----------------------------------------------------------------------------------------------
-   NetShell family layer. These four programs are built and shipped on their own, so each keeps its
+   NetStar Shell family layer. These four programs are built and shipped on their own, so each keeps its
    own copy of this block rather than importing the shell's — the same way they already keep their
    own copy of the tokens above. It draws them in the launcher's language: near-black surfaces, a
    hairline instead of a heavy border, one accent in six shades, and white icons on grey text.

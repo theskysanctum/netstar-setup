@@ -1,8 +1,8 @@
 {
-  "name": "netshell-setup",
+  "name": "netstar-setup",
   "version": "0.1.0",
   "private": true,
-  "description": "NetShell Setup: first-run folders, emulator detection and wiring",
+  "description": "NetStar Setup: first-run folders, emulator detection and wiring",
   "main": "main.js",
   "type": "commonjs",
   "scripts": {

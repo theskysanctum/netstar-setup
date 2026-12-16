@@ -1,6 +1,6 @@
 'use strict'
 
-const api = window.netshellSetup
+const api = window.netstarSetup
 
 const elements = {
   coreLine: document.getElementById('core-line'),
@@ -192,7 +192,7 @@ api.state().then((initial) => {
 })
 
 // --- The family accent ---------------------------------------------------------------------------
-// One colour, six shades, read from NetShell's Settings → Theme. Polled rather than pushed, because
+// One colour, six shades, read from NetStar Shell's Settings → Theme. Polled rather than pushed, because
 // this program has no channel back to the shell: cheap, and it picks a change up within a few
 // seconds without a restart.
 
@@ -232,7 +232,7 @@ function applyAccent(accent) {
 }
 
 async function syncShellAccent() {
-  const bridge = window.netshellSetup
+  const bridge = window.netstarSetup
   if (!bridge || typeof bridge.accent !== 'function') return
   try {
     const accent = await bridge.accent()

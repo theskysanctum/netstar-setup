@@ -5,7 +5,7 @@
 
 const { contextBridge, ipcRenderer } = require('electron')
 
-contextBridge.exposeInMainWorld('netshellSetup', {
+contextBridge.exposeInMainWorld('netstarSetup', {
   accent: () => ipcRenderer.invoke('theme:accent'),
   state: () => ipcRenderer.invoke('setup:state'),
   pickRoot: (kind) => ipcRenderer.invoke('setup:pick-root', kind),

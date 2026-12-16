@@ -1,6 +1,6 @@
 'use strict'
 
-// NetShell Setup - first run for a machine that has no folders or emulator wiring yet.
+// NetStar Setup - first run for a machine that has no folders or emulator wiring yet.
 //
 // Everything it does goes through the vendored core:
 //   core.platforms.ensureSlugFoldersExist   create <ROM root>/<slug>
@@ -9,22 +9,22 @@
 //   core.wiring.applyAchievements           RetroAchievements login per emulator
 //
 // The app itself owns only its own settings file (rpc roots + manual exe overrides), under its
-// own userData folder. Nothing is shared with any other NetShell program at runtime.
+// own userData folder. Nothing is shared with any other NetStar Shell program at runtime.
 
 const { app, BrowserWindow, dialog, ipcMain } = require('electron')
 const fs = require('node:fs')
 const os = require('node:os')
 const path = require('node:path')
 
-const core = require('./vendor/netshell-core')
+const core = require('./vendor/netstar-core')
 const paths = require('./paths')
 
 const SMOKE = process.argv.includes('--smoke')
-const DEFAULT_ROOT = path.join(os.homedir(), 'NetShell')
+const DEFAULT_ROOT = path.join(os.homedir(), 'NetStar Shell')
 
-// The window is NetShell Config, but the app name stays as it was: it decides where the settings
-// live (AppData\Roaming\NetShell Setup), and moving it would orphan a machine's saved folders.
-app.setName('NetShell Setup')
+// The window is NetStar Config, but the app name stays as it was: it decides where the settings
+// live (AppData\Roaming\NetStar Setup), and moving it would orphan a machine's saved folders.
+app.setName('NetStar Setup')
 
 let mainWindow = null
 let settings = null
@@ -58,7 +58,7 @@ function currentSettings() {
   }
 
   // The games and emulators folders are the shell's shared settings, so the folders this app creates
-  // and the emulators it finds are the ones every other NetShell program uses.
+  // and the emulators it finds are the ones every other NetStar Shell program uses.
   const shared = paths.read()
   return { ...settings, romsRoot: shared.romsRoot, emulatorsRoot: shared.emulatorsRoot }
 }
@@ -73,7 +73,7 @@ function saveSettings(patch = {}) {
 }
 
 function detectedEmulators() {
-  // One level into the shared emulators folder, where NetShell Store installs.
+  // One level into the shared emulators folder, where NetStar Store installs.
   return core.wiring.detectEmulators({
     overrides: currentSettings().overrides,
     extraRoots: paths.emulatorRoots(),
@@ -122,7 +122,7 @@ function registerHandlers() {
     if (result.canceled || result.filePaths.length === 0) return buildState()
 
     const chosen = result.filePaths[0]
-    // The games folder is shared with every other NetShell program; the BIOS folder is this app's.
+    // The games folder is shared with every other NetStar Shell program; the BIOS folder is this app's.
     if (kind === 'bios') saveSettings({ biosRoot: chosen })
     else paths.write({ romsRoot: chosen })
     return buildState()
@@ -188,7 +188,7 @@ function createWindow({ show = true } = {}) {
     backgroundColor: '#0a0a0a',
     // The window wears the glyph its tile wears, so the bar, Alt-Tab and the taskbar agree.
     icon: path.join(__dirname, 'assets', 'icon.png'),
-    title: 'NetShell Config',
+    title: 'NetStar Config',
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
@@ -281,12 +281,12 @@ app.on('window-all-closed', () => {
   app.quit()
 })
 
-// The accent NetShell's Settings → Theme holds. These programs are built and shipped on their own,
+// The accent NetStar Shell's Settings → Theme holds. These programs are built and shipped on their own,
 // so they read the shell's settings file rather than sharing a module with it: no coupling, and the
 // window still opens in the right colour when it is started on its own.
 function shellAccent() {
   try {
-    const file = path.join(app.getPath('appData'), 'netshell', 'settings.json')
+    const file = path.join(app.getPath('appData'), 'netstar-shell', 'settings.json')
     const prefs = JSON.parse(fs.readFileSync(file, 'utf8'))
     const accent = String(prefs.accent || '')
     return /^#[0-9a-f]{6}$/i.test(accent) ? accent.toLowerCase() : '#f2f2f2'
